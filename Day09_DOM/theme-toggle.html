@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Day 9 - Theme Toggle (DOM Practice)</title>
+  <style>
+    /* CSS Variables — changed by setAttribute('data-theme', ...) */
+    :root {
+      --bg:          #f0f2f5;
+      --surface:     #ffffff;
+      --text:        #1a1a2e;
+      --text-muted:  #666;
+      --border:      #e0e0e0;
+      --accent:      #4361ee;
+      --accent-dark: #3451d1;
+      --btn-bg:      #1a1a2e;
+      --btn-text:    #ffffff;
+      --card-bg:     #f8f9fa;
+      --shadow:      rgba(0,0,0,0.08);
+      --code-bg:     #f1f3f9;
+    }
+    [data-theme="dark"] {
+      --bg:          #0f0f1a;
+      --surface:     #1a1a2e;
+      --text:        #e0e0f0;
+      --text-muted:  #aaa;
+      --border:      #2a2a4a;
+      --accent:      #e94560;
+      --accent-dark: #c73652;
+      --btn-bg:      #e94560;
+      --btn-text:    #ffffff;
+      --card-bg:     #16213e;
+      --shadow:      rgba(0,0,0,0.4);
+      --code-bg:     #0d1b2a;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0;
+        transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease; }
+
+    body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg);
+           color: var(--text); min-height: 100vh; display: flex; flex-direction: column;
+           align-items: center; padding: 40px 20px; }
+
+    h1 { font-size: 2rem; margin-bottom: 8px; color: var(--text); }
+    .subtitle { color: var(--text-muted); font-size: 14px; margin-bottom: 32px; }
+
+    .theme-toggle-btn {
+      display: flex; align-items: center; gap: 10px; padding: 14px 28px;
+      background: var(--btn-bg); color: var(--btn-text); border: none;
+      border-radius: 50px; cursor: pointer; font-size: 16px; font-weight: 600;
+      letter-spacing: 0.3px; box-shadow: 0 4px 14px var(--shadow);
+      transition: background 0.3s, transform 0.15s, box-shadow 0.3s;
+    }
+    .theme-toggle-btn:hover { background: var(--accent); transform: translateY(-2px);
+                               box-shadow: 0 6px 20px var(--shadow); }
+    .theme-toggle-btn:active { transform: translateY(0); }
+
+    .theme-icon { font-size: 1.4rem; transition: transform 0.5s; }
+    [data-theme="dark"] .theme-icon { transform: rotate(180deg); }
+
+    .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                  gap: 16px; margin-top: 32px; width: 100%; max-width: 700px; }
+
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+            padding: 20px; box-shadow: 0 2px 8px var(--shadow); }
+    .card h3 { color: var(--accent); margin-bottom: 8px; font-size: 1rem; }
+    .card p { color: var(--text-muted); font-size: 13px; line-height: 1.6; }
+
+    .code-demo { background: var(--code-bg); border: 1px solid var(--border); border-radius: 10px;
+                 padding: 20px; margin-top: 24px; width: 100%; max-width: 700px; font-family: 'Courier New', monospace;
+                 font-size: 13px; line-height: 1.8; color: var(--text); }
+    .code-comment { color: #6a9955; }
+    .code-keyword { color: var(--accent); font-weight: bold; }
+    .code-string  { color: #ce9178; }
+
+    .attr-display { margin-top: 24px; background: var(--surface); border: 1px solid var(--border);
+                    border-radius: 10px; padding: 16px; max-width: 700px; width: 100%; }
+    .attr-display h4 { font-size: 14px; color: var(--text-muted); margin-bottom: 12px; text-transform: uppercase;
+                        letter-spacing: 0.5px; }
+    .attr-row { display: flex; justify-content: space-between; padding: 6px 0;
+                border-bottom: 1px solid var(--border); font-size: 13px; }
+    .attr-row:last-child { border-bottom: none; }
+    .attr-name  { color: var(--text-muted); }
+    .attr-value { color: var(--accent); font-weight: 600; font-family: monospace; }
+
+    footer { margin-top: 40px; color: var(--text-muted); font-size: 12px; text-align: center; }
+  </style>
+</head>
+<body>
+  <h1 id="theme-title">☀️ Light Mode</h1>
+  <p class="subtitle">Day 9 DOM Practice — setAttribute / classList / style / localStorage</p>
+
+  <button class="theme-toggle-btn" id="toggle-btn">
+    <span class="theme-icon" id="toggle-icon">🌙</span>
+    <span id="toggle-text">Switch to Dark Mode</span>
+  </button>
+
+  <div class="cards-grid">
+    <div class="card">
+      <h3>📌 DOM Used</h3>
+      <p>document.documentElement.setAttribute to change data-theme on &lt;html&gt;</p>
+    </div>
+    <div class="card">
+      <h3>🎨 CSS Variables</h3>
+      <p>:root and [data-theme="dark"] selectors drive all colors via var(--name)</p>
+    </div>
+    <div class="card">
+      <h3>💾 Persistence</h3>
+      <p>Theme saved to localStorage — survives page reloads and browser restarts</p>
+    </div>
+  </div>
+
+  <div class="code-demo" id="code-block">
+    <span class="code-comment">// DOM Operations happening on toggle:</span><br>
+    <span class="code-keyword">const</span> html = document.documentElement;<br>
+    html.<span class="code-keyword">setAttribute</span>(<span class="code-string">'data-theme'</span>, theme);<br>
+    themeTitle.<span class="code-keyword">textContent</span> = <span class="code-string" id="code-title-val">'☀️ Light Mode'</span>;<br>
+    localStorage.<span class="code-keyword">setItem</span>(<span class="code-string">'theme'</span>, theme);
+  </div>
+
+  <div class="attr-display">
+    <h4>Live DOM Attribute Values</h4>
+    <div class="attr-row">
+      <span class="attr-name">document.documentElement.getAttribute('data-theme')</span>
+      <span class="attr-value" id="attr-theme">light</span>
+    </div>
+    <div class="attr-row">
+      <span class="attr-name">localStorage.getItem('theme')</span>
+      <span class="attr-value" id="attr-storage">light</span>
+    </div>
+    <div class="attr-row">
+      <span class="attr-name">toggles performed</span>
+      <span class="attr-value" id="attr-count">0</span>
+    </div>
+  </div>
+
+  <footer>Open browser DevTools → Elements tab → Watch &lt;html&gt; attribute change in real-time!</footer>
+
+  <script>
+    // ═══════════════════════════════════════════════════
+    // DOM REFERENCES
+    // ═══════════════════════════════════════════════════
+    const html        = document.documentElement;  // the <html> element
+    const toggleBtn   = document.getElementById('toggle-btn');
+    const toggleIcon  = document.getElementById('toggle-icon');
+    const toggleText  = document.getElementById('toggle-text');
+    const themeTitle  = document.getElementById('theme-title');
+    const attrTheme   = document.getElementById('attr-theme');
+    const attrStorage = document.getElementById('attr-storage');
+    const attrCount   = document.getElementById('attr-count');
+    const codeTitleVal = document.getElementById('code-title-val');
+
+    let toggleCount = 0;
+
+    // ═══════════════════════════════════════════════════
+    // APPLY THEME — core DOM operation
+    // ═══════════════════════════════════════════════════
+    function applyTheme(theme) {
+      // KEY DOM OPERATIONS:
+      html.setAttribute('data-theme', theme);       // setAttribute — triggers CSS variable switch
+      localStorage.setItem('theme', theme);         // persist choice
+
+      const isDark = theme === 'dark';
+
+      // textContent — safe text update
+      themeTitle.textContent = isDark ? '🌙 Dark Mode' : '☀️ Light Mode';
+      toggleIcon.textContent = isDark ? '☀️' : '🌙';
+      toggleText.textContent = isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode';
+      codeTitleVal.textContent = isDark ? "'🌙 Dark Mode'" : "'☀️ Light Mode'";
+
+      // Update live attribute display
+      attrTheme.textContent   = html.getAttribute('data-theme');  // getAttribute
+      attrStorage.textContent = localStorage.getItem('theme');    // read back
+      attrCount.textContent   = toggleCount;
+    }
+
+    // ═══════════════════════════════════════════════════
+    // TOGGLE HANDLER
+    // ═══════════════════════════════════════════════════
+    toggleBtn.addEventListener('click', () => {
+      toggleCount++;
+      const currentTheme = html.getAttribute('data-theme');   // getAttribute
+      applyTheme(currentTheme === 'dark' ? 'light' : 'dark');
+    });
+
+    // ═══════════════════════════════════════════════════
+    // INIT — restore saved theme
+    // ═══════════════════════════════════════════════════
+    const savedTheme = localStorage.getItem('theme') || 'light';
+    applyTheme(savedTheme);
+  </script>
+</body>
+</html>

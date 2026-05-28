@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Day 10 — Drag & Drop (Events Practice)</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: #f0f4f8; min-height: 100vh;
+      padding: 32px 20px; display: flex; flex-direction: column;
+      align-items: center; gap: 24px;
+    }
+    h2 { color: #1a1a2e; font-size: 1.5rem; }
+    .subtitle { color: #888; font-size: 13px; margin-top: 4px; }
+
+    /* ── MODE TABS ── */
+    .mode-tabs { display: flex; gap: 8px; }
+    .tab {
+      padding: 8px 20px; border: 2px solid #e0e0e0; border-radius: 20px;
+      cursor: pointer; font-size: 13px; font-weight: 600; color: #888;
+      background: white; transition: all 0.2s;
+    }
+    .tab.active { background: #4361ee; color: white; border-color: #4361ee; }
+
+    /* ── KANBAN BOARD ── */
+    .board {
+      display: grid; grid-template-columns: repeat(3, 280px); gap: 20px;
+      width: 100%; max-width: 900px;
+    }
+    .column {
+      background: white; border-radius: 14px; padding: 16px;
+      min-height: 400px; transition: background 0.2s;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+    }
+    .column.dragover {
+      background: #eff6ff;
+      outline: 2px dashed #4361ee;
+      outline-offset: -4px;
+    }
+    .col-header {
+      font-size: 12px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.8px; margin-bottom: 12px; padding-bottom: 10px;
+      border-bottom: 2px solid;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .col-count {
+      background: #f0f0f0; color: #888; border-radius: 10px;
+      padding: 2px 8px; font-size: 11px;
+    }
+    .col-todo   .col-header { color: #ef4444; border-color: #ef4444; }
+    .col-doing  .col-header { color: #f59e0b; border-color: #f59e0b; }
+    .col-done   .col-header { color: #22c55e; border-color: #22c55e; }
+
+    /* ── CARDS ── */
+    .card {
+      background: #f8f9fa; border-radius: 10px; padding: 12px 14px;
+      margin-bottom: 10px; cursor: grab; user-select: none;
+      border: 2px solid transparent; transition: all 0.15s;
+      font-size: 13px; line-height: 1.5; position: relative;
+    }
+    .card:hover   { border-color: #4361ee; box-shadow: 0 2px 8px rgba(67,97,238,0.15); }
+    .card.dragging {
+      opacity: 0.4; cursor: grabbing; transform: rotate(2deg);
+      border-color: #4361ee; box-shadow: 0 8px 24px rgba(67,97,238,0.3);
+    }
+    .card-title   { font-weight: 600; color: #1a1a2e; margin-bottom: 4px; }
+    .card-meta    { font-size: 11px; color: #888; }
+    .card-tag {
+      display: inline-block; padding: 1px 8px; border-radius: 10px;
+      font-size: 10px; font-weight: 600; margin-right: 4px; margin-top: 4px;
+    }
+    .tag-js    { background: #fef9c3; color: #854d0e; }
+    .tag-css   { background: #e0f2fe; color: #075985; }
+    .tag-html  { background: #fce7f3; color: #9d174d; }
+    .tag-pw    { background: #f3e8ff; color: #6b21a8; }
+    .card-drag-handle {
+      position: absolute; right: 10px; top: 10px; color: #ccc; font-size: 12px;
+    }
+
+    /* Drop placeholder */
+    .drop-placeholder {
+      height: 54px; border: 2px dashed #4361ee; border-radius: 10px;
+      background: #eff6ff; margin-bottom: 10px; opacity: 0;
+      transition: opacity 0.15s;
+    }
+    .drop-placeholder.show { opacity: 1; }
+
+    /* Add card button */
+    .add-card-btn {
+      width: 100%; padding: 8px; background: transparent;
+      border: 2px dashed #e0e0e0; border-radius: 10px;
+      color: #aaa; font-size: 13px; cursor: pointer;
+      transition: all 0.2s; margin-top: 4px;
+    }
+    .add-card-btn:hover { border-color: #4361ee; color: #4361ee; background: #f0f4ff; }
+
+    /* ── MOUSE-ONLY DRAG AREA ── */
+    .mouse-board {
+      background: white; border-radius: 14px; padding: 20px;
+      width: 100%; max-width: 900px; box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+      display: none;
+    }
+    .mouse-board.show { display: block; }
+    .mouse-board-title { font-size: 12px; font-weight: 700; text-transform: uppercase;
+                         letter-spacing: 0.8px; color: #888; margin-bottom: 16px; }
+    .sort-list { display: flex; gap: 10px; flex-wrap: wrap; }
+    .sort-item {
+      background: #f0f4f8; border: 2px solid #e0e7ef; border-radius: 10px;
+      padding: 10px 16px; cursor: grab; user-select: none; font-size: 13px;
+      font-weight: 600; color: #1a1a2e; transition: all 0.15s;
+    }
+    .sort-item:hover   { border-color: #4361ee; background: #eff6ff; }
+    .sort-item.grabbed { opacity: 0.4; cursor: grabbing; }
+    .sort-item.over    { border-color: #22c55e; background: #f0fdf4; }
+
+    /* ── EVENT LOG ── */
+    .log-section {
+      background: #1a1a2e; border-radius: 14px; padding: 20px;
+      width: 100%; max-width: 900px; color: #e2e8f0;
+    }
+    .log-header { display: flex; justify-content: space-between; align-items: center;
+                  margin-bottom: 12px; }
+    .log-title  { font-size: 12px; font-weight: 700; text-transform: uppercase;
+                  letter-spacing: 0.8px; color: #64748b; }
+    .log-clear  { font-size: 11px; color: #475569; cursor: pointer;
+                  text-decoration: underline; }
+    .log-body   { background: #0f172a; border-radius: 8px; padding: 12px;
+                  height: 130px; overflow-y: auto; font-family: monospace; font-size: 11px; }
+    .log-line             { padding: 2px 0; }
+    .log-line.dragstart   { color: #93c5fd; }
+    .log-line.dragover    { color: #fde68a; }
+    .log-line.drop        { color: #86efac; }
+    .log-line.dragend     { color: #fca5a5; }
+    .log-line.mouse       { color: #c4b5fd; }
+
+    /* Stats bar */
+    .stats { display: flex; gap: 20px; font-size: 13px; color: #888;
+             width: 100%; max-width: 900px; }
+    .stat  { background: white; border-radius: 10px; padding: 10px 16px;
+             border-left: 3px solid; flex: 1; }
+    .stat.todo { border-color: #ef4444; }
+    .stat.doing{ border-color: #f59e0b; }
+    .stat.done { border-color: #22c55e; }
+    .stat strong { display: block; font-size: 1.4rem; font-weight: 800; color: #1a1a2e; }
+  </style>
+</head>
+<body>
+<h2>🧩 Drag & Drop</h2>
+<p class="subtitle">Day 10 Practice — dragstart, dragover, dragenter, dragleave, drop, dragend + mousedown/mousemove/mouseup</p>
+
+<!-- Mode tabs -->
+<div class="mode-tabs">
+  <button class="tab active" id="tabHTML5">🖱 HTML5 Drag API (Cards)</button>
+  <button class="tab" id="tabMouse">🖱 Mouse Events (Sort List)</button>
+</div>
+
+<!-- Stats -->
+<div class="stats" id="statsBar">
+  <div class="stat todo"><strong id="cntTodo">0</strong>To Do</div>
+  <div class="stat doing"><strong id="cntDoing">0</strong>In Progress</div>
+  <div class="stat done"><strong id="cntDone">0</strong>Done</div>
+</div>
+
+<!-- HTML5 Drag API Board -->
+<div class="board" id="board">
+  <div class="column col-todo"  id="col-todo"  data-col="todo">
+    <div class="col-header">To Do <span class="col-count" id="cnt-todo">0</span></div>
+    <div class="drop-placeholder" id="ph-todo"></div>
+  </div>
+  <div class="column col-doing" id="col-doing" data-col="doing">
+    <div class="col-header">In Progress <span class="col-count" id="cnt-doing">0</span></div>
+    <div class="drop-placeholder" id="ph-doing"></div>
+  </div>
+  <div class="column col-done"  id="col-done"  data-col="done">
+    <div class="col-header">Done <span class="col-count" id="cnt-done">0</span></div>
+    <div class="drop-placeholder" id="ph-done"></div>
+  </div>
+</div>
+
+<!-- Mouse-only sort list -->
+<div class="mouse-board" id="mouseBoardEl">
+  <div class="mouse-board-title">🖱 Sort with Mouse Events (mousedown → mousemove → mouseup)</div>
+  <div class="sort-list" id="sortList"></div>
+</div>
+
+<!-- Event log -->
+<div class="log-section">
+  <div class="log-header">
+    <span class="log-title">📋 Drag Event Log</span>
+    <span class="log-clear" id="clearLog">clear</span>
+  </div>
+  <div class="log-body" id="logBody">
+    <span style="color:#334155">Drag events will appear here...</span>
+  </div>
+</div>
+
+<script>
+  // ════════════════════════════════════════════════════════
+  // INITIAL CARD DATA
+  // ════════════════════════════════════════════════════════
+  const initialCards = [
+    { id: 'c1', title: 'Learn addEventListener()',  meta: 'Events basics',        tags: ['js'],    col: 'todo'  },
+    { id: 'c2', title: 'Master event delegation',   meta: 'Performance patterns',  tags: ['js'],    col: 'todo'  },
+    { id: 'c3', title: 'Build form validation',     meta: 'Real-world practice',   tags: ['html','js'], col: 'doing'},
+    { id: 'c4', title: 'Implement debounce',        meta: 'Performance utility',   tags: ['js'],    col: 'doing' },
+    { id: 'c5', title: 'Custom Events API',         meta: 'Component comms',       tags: ['js'],    col: 'todo'  },
+    { id: 'c6', title: 'Playwright click() events', meta: 'Automation testing',    tags: ['pw'],    col: 'done'  },
+    { id: 'c7', title: 'stopPropagation() usage',   meta: 'Bubbling control',      tags: ['js'],    col: 'done'  },
+    { id: 'c8', title: 'Keyboard shortcuts',        meta: 'UX enhancement',        tags: ['js','css'],col:'doing' },
+  ];
+
+  // ════════════════════════════════════════════════════════
+  // STATE
+  // ════════════════════════════════════════════════════════
+  let draggedCard = null;    // the card element being dragged
+  let sourceCol   = null;    // column the card came from
+
+  // ════════════════════════════════════════════════════════
+  // RENDER CARDS (using createElement + DocumentFragment)
+  // ════════════════════════════════════════════════════════
+  function renderCards() {
+    // Clear columns (keep header + placeholder)
+    ['todo','doing','done'].forEach(col => {
+      const colEl = document.getElementById('col-' + col);
+      Array.from(colEl.querySelectorAll('.card')).forEach(c => c.remove());
+    });
+
+    // Build and insert cards
+    const frags = { todo: document.createDocumentFragment(), doing: document.createDocumentFragment(), done: document.createDocumentFragment() };
+    initialCards.forEach(data => frags[data.col].appendChild(createCardEl(data)));
+    ['todo','doing','done'].forEach(col => {
+      const colEl = document.getElementById('col-' + col);
+      colEl.appendChild(frags[col]);
+    });
+
+    updateCounts();
+  }
+
+  function createCardEl(data) {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.id = data.id;
+    card.dataset.col = data.col;
+    card.draggable = true;   // ← enables HTML5 drag
+
+    const title = document.createElement('div');
+    title.className = 'card-title';
+    title.textContent = data.title;   // textContent (XSS safe!)
+
+    const meta = document.createElement('div');
+    meta.className = 'card-meta';
+    meta.textContent = data.meta;
+
+    const tagsDiv = document.createElement('div');
+    data.tags.forEach(t => {
+      const tag = document.createElement('span');
+      tag.className = `card-tag tag-${t}`;
+      tag.textContent = t.toUpperCase();
+      tagsDiv.appendChild(tag);
+    });
+
+    const handle = document.createElement('span');
+    handle.className = 'card-drag-handle';
+    handle.textContent = '⠿';
+    handle.setAttribute('aria-hidden', 'true');
+
+    card.appendChild(title);
+    card.appendChild(meta);
+    card.appendChild(tagsDiv);
+    card.appendChild(handle);
+
+    attachCardEvents(card, data);
+    return card;
+  }
+
+  // ════════════════════════════════════════════════════════
+  // HTML5 DRAG API — Card event listeners
+  // ════════════════════════════════════════════════════════
+  function attachCardEvents(card, data) {
+
+    // ── dragstart: fired when user starts dragging ──
+    card.addEventListener('dragstart', e => {
+      draggedCard = card;
+      sourceCol   = data.col;
+
+      // dataTransfer — the data carrier between drag & drop
+      e.dataTransfer.setData('text/plain', card.id);           // set payload
+      e.dataTransfer.effectAllowed = 'move';                   // cursor hint
+
+      // Delay class add so drag ghost image shows the original style
+      requestAnimationFrame(() => card.classList.add('dragging'));
+
+      // Show placeholder in source column
+      document.getElementById('ph-' + data.col).classList.add('show');
+
+      log(`dragstart — card:"${data.title}" from:"${data.col}"`, 'dragstart');
+    });
+
+    // ── dragend: fired when drag finishes (regardless of drop) ──
+    card.addEventListener('dragend', e => {
+      card.classList.remove('dragging');
+      // Hide all placeholders
+      document.querySelectorAll('.drop-placeholder').forEach(p => p.classList.remove('show'));
+      // Remove all dragover highlights
+      document.querySelectorAll('.column').forEach(c => c.classList.remove('dragover'));
+      draggedCard = null;
+      log(`dragend — card:"${data.title}" dropEffect:${e.dataTransfer.dropEffect}`, 'dragend');
+    });
+  }
+
+  // ════════════════════════════════════════════════════════
+  // HTML5 DRAG API — Column drop zones
+  // ════════════════════════════════════════════════════════
+  function setupColumnDropZones() {
+    document.querySelectorAll('.column').forEach(col => {
+
+      // ── dragenter: a dragged element enters this drop zone ──
+      col.addEventListener('dragenter', e => {
+        e.preventDefault(); // required for drop to work!
+        if (!draggedCard) return;
+        col.classList.add('dragover');
+        // Show placeholder in this column
+        document.querySelectorAll('.drop-placeholder').forEach(p => p.classList.remove('show'));
+        document.getElementById('ph-' + col.dataset.col)?.classList.add('show');
+        log(`dragenter → col:"${col.dataset.col}"`, 'dragover');
+      });
+
+      // ── dragover: continuously fires while element is over this zone ──
+      // MUST call preventDefault() to allow drop!
+      col.addEventListener('dragover', e => {
+        e.preventDefault();
+        e.dataTransfer.dropEffect = 'move';
+      });
+
+      // ── dragleave: dragged element leaves this zone ──
+      col.addEventListener('dragleave', e => {
+        // Only remove class if leaving the column itself (not entering a child)
+        if (!col.contains(e.relatedTarget)) {
+          col.classList.remove('dragover');
+          document.getElementById('ph-' + col.dataset.col)?.classList.remove('show');
+          log(`dragleave ← col:"${col.dataset.col}"`, 'dragover');
+        }
+      });
+
+      // ── drop: element is dropped onto this zone ──
+      col.addEventListener('drop', e => {
+        e.preventDefault();
+        const id = e.dataTransfer.getData('text/plain');  // retrieve payload
+        const card = document.getElementById(id);
+        if (!card || col.dataset.col === sourceCol) {
+          col.classList.remove('dragover');
+          return;
+        }
+
+        // Move card: remove from source, append to target
+        card.remove();
+        col.appendChild(card);
+
+        // Update data
+        const dataIdx = initialCards.findIndex(c => c.id === id);
+        const oldCol  = initialCards[dataIdx].col;
+        initialCards[dataIdx].col = col.dataset.col;
+        card.dataset.col = col.dataset.col;
+
+        col.classList.remove('dragover');
+        updateCounts();
+
+        log(`drop ✅ — card:"${id}" moved from "${oldCol}" → "${col.dataset.col}"`, 'drop');
+
+        // Dispatch custom event
+        document.dispatchEvent(new CustomEvent('card:moved', {
+          bubbles: true,
+          detail: { id, from: oldCol, to: col.dataset.col }
+        }));
+      });
+    });
+  }
+
+  // Custom event listener
+  document.addEventListener('card:moved', e => {
+    log(`CustomEvent 'card:moved': ${e.detail.id} ${e.detail.from}→${e.detail.to}`, 'drop');
+  });
+
+  // ════════════════════════════════════════════════════════
+  // UPDATE COLUMN COUNTS
+  // ════════════════════════════════════════════════════════
+  function updateCounts() {
+    ['todo','doing','done'].forEach(col => {
+      const cnt = document.querySelectorAll(`#col-${col} .card`).length;
+      document.getElementById('cnt-' + col).textContent = cnt;
+    });
+    document.getElementById('cntTodo').textContent  = initialCards.filter(c => c.col === 'todo').length;
+    document.getElementById('cntDoing').textContent = initialCards.filter(c => c.col === 'doing').length;
+    document.getElementById('cntDone').textContent  = initialCards.filter(c => c.col === 'done').length;
+  }
+
+  // ════════════════════════════════════════════════════════
+  // MOUSE EVENTS — Sort list (no HTML5 drag API)
+  // ════════════════════════════════════════════════════════
+  const sortItems = ['JavaScript', 'Events', 'DOM', 'Playwright', 'HTML5', 'CSS3', 'Node.js', 'TypeScript'];
+
+  function setupMouseDrag() {
+    const sortList = document.getElementById('sortList');
+    sortList.innerHTML = '';  // clear
+
+    const frag = document.createDocumentFragment();
+    sortItems.forEach((text, i) => {
+      const item = document.createElement('div');
+      item.className = 'sort-item';
+      item.textContent = text;
+      item.dataset.index = i;
+      frag.appendChild(item);
+    });
+    sortList.appendChild(frag);
+
+    let grabbed   = null;
+    let startX    = 0, startY = 0;
+    let ghostEl   = null;
+    let overItem  = null;
+
+    // EVENT DELEGATION — one listener handles ALL items
+    sortList.addEventListener('mousedown', e => {
+      const item = e.target.closest('.sort-item');
+      if (!item) return;
+      grabbed = item;
+      startX  = e.clientX;
+      startY  = e.clientY;
+      grabbed.classList.add('grabbed');
+
+      // Create ghost element
+      ghostEl = grabbed.cloneNode(true);
+      ghostEl.style.cssText = `
+        position: fixed; pointer-events: none; z-index: 1000; opacity: 0.8;
+        background: #4361ee; color: white; border-color: #4361ee;
+        transform: rotate(-3deg); transition: none;
+        width: ${grabbed.offsetWidth}px;
+        left: ${grabbed.getBoundingClientRect().left}px;
+        top: ${grabbed.getBoundingClientRect().top}px;
+      `;
+      document.body.appendChild(ghostEl);
+
+      log(`mousedown → grabbed:"${item.textContent}"`, 'mouse');
+      e.preventDefault(); // prevent text selection during drag
+    });
+
+    // mousemove on document (not just sortList) — cursor can go anywhere
+    document.addEventListener('mousemove', e => {
+      if (!grabbed) return;
+      const dx = e.clientX - startX;
+      const dy = e.clientY - startY;
+
+      // Move ghost
+      ghostEl.style.left = (grabbed.getBoundingClientRect().left + dx) + 'px';
+      ghostEl.style.top  = (grabbed.getBoundingClientRect().top  + dy) + 'px';
+
+      // Find item under cursor (not ghost, since pointer-events:none)
+      const els = document.elementsFromPoint(e.clientX, e.clientY);
+      const target = els.find(el => el.classList.contains('sort-item') && el !== grabbed);
+
+      if (overItem && overItem !== target) overItem.classList.remove('over');
+      if (target) {
+        target.classList.add('over');
+        overItem = target;
+      }
+    });
+
+    // mouseup — finalize reorder
+    document.addEventListener('mouseup', e => {
+      if (!grabbed) return;
+      document.body.removeChild(ghostEl);
+      ghostEl = null;
+
+      if (overItem) {
+        // Swap DOM positions
+        const parent   = sortList;
+        const fromIdx  = Array.from(parent.children).indexOf(grabbed);
+        const toIdx    = Array.from(parent.children).indexOf(overItem);
+
+        if (fromIdx < toIdx) {
+          parent.insertBefore(grabbed, overItem.nextSibling);
+        } else {
+          parent.insertBefore(grabbed, overItem);
+        }
+
+        // Swap data
+        const tmp = sortItems[fromIdx];
+        sortItems[fromIdx] = sortItems[toIdx];
+        sortItems[toIdx]   = tmp;
+
+        log(`mouseup ✅ — moved "${grabbed.textContent}" (i${fromIdx}) → i${toIdx}`, 'drop');
+        overItem.classList.remove('over');
+        overItem = null;
+      } else {
+        log(`mouseup — dropped on empty (no swap)`, 'mouse');
+      }
+
+      grabbed.classList.remove('grabbed');
+      grabbed = null;
+    });
+  }
+
+  // ════════════════════════════════════════════════════════
+  // MODE TABS
+  // ════════════════════════════════════════════════════════
+  const board        = document.getElementById('board');
+  const mouseBoardEl = document.getElementById('mouseBoardEl');
+  const statsBar     = document.getElementById('statsBar');
+  const tabHTML5     = document.getElementById('tabHTML5');
+  const tabMouse     = document.getElementById('tabMouse');
+
+  tabHTML5.addEventListener('click', () => {
+    tabHTML5.classList.add('active');
+    tabMouse.classList.remove('active');
+    board.style.display        = '';
+    statsBar.style.display     = '';
+    mouseBoardEl.classList.remove('show');
+    log('Switched to HTML5 Drag API mode', 'mouse');
+  });
+
+  tabMouse.addEventListener('click', () => {
+    tabMouse.classList.add('active');
+    tabHTML5.classList.remove('active');
+    board.style.display        = 'none';
+    statsBar.style.display     = 'none';
+    mouseBoardEl.classList.add('show');
+    log('Switched to Mouse Events mode', 'mouse');
+  });
+
+  // ════════════════════════════════════════════════════════
+  // LOG
+  // ════════════════════════════════════════════════════════
+  const logBody = document.getElementById('logBody');
+
+  function log(msg, type = 'dragover') {
+    if (logBody.querySelector('span[style]')) logBody.innerHTML = '';
+    const line = document.createElement('div');
+    line.className = `log-line ${type}`;
+    line.textContent = `[${new Date().toLocaleTimeString('en', { hour12: false })}] ${msg}`;
+    logBody.prepend(line);
+    while (logBody.children.length > 60) logBody.removeChild(logBody.lastChild);
+  }
+
+  document.getElementById('clearLog').addEventListener('click', () => {
+    logBody.innerHTML = '<span style="color:#334155">Drag events will appear here...</span>';
+  });
+
+  // ════════════════════════════════════════════════════════
+  // INIT
+  // ════════════════════════════════════════════════════════
+  renderCards();
+  setupColumnDropZones();
+  setupMouseDrag();
+  log('Page loaded — both drag modes ready', 'drop');
+</script>
+</body>
+</html>
