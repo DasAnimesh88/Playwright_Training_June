@@ -1,0 +1,889 @@
+================================================================================
+         JAVASCRIPT + PLAYWRIGHT COMPLETE TRAINING AGENDA
+         [ From Zero to Interview-Ready ]
+================================================================================
+Trainer Notes:
+  - Total Duration  : ~30 Days (5 days/week, 2-3 hours/day)
+  - Target Audience : Absolute Beginners in JavaScript
+  - End Goal        : Write Playwright automation scripts & crack JS interviews
+================================================================================
+
+
+================================================================================
+MODULE 1: JAVASCRIPT FUNDAMENTALS (Day 1 - Day 8)
+================================================================================
+
+------------------------------------------------------------------------
+DAY 1 - Introduction to JavaScript & Environment Setup
+------------------------------------------------------------------------
+Topics:
+  1. What is JavaScript? History & Evolution (ES5, ES6, ES2020+)
+  2. How JavaScript works - Browser vs Node.js
+  3. Setting up the environment:
+       - Install Node.js & npm
+       - Install VS Code
+       - Install useful VS Code extensions (ESLint, Prettier, etc.)
+  4. Your first JavaScript program - "Hello World"
+  5. Running JS in Browser Console vs Node.js terminal
+  6. Comments in JavaScript (single-line, multi-line)
+  7. What is a script tag? (Brief intro)
+  8. JavaScript Versions - Why ES6 matters
+
+Practice:
+  - Print your name, age, and city using console.log()
+  - Explore the browser developer tools console
+
+------------------------------------------------------------------------
+DAY 2 - Variables, Data Types & Operators
+------------------------------------------------------------------------
+Topics:
+  1. Variables - var, let, const (differences, scope, hoisting)
+  2. Primitive Data Types:
+       - String, Number, Boolean, undefined, null, Symbol, BigInt
+  3. typeof operator
+  4. Type Coercion & Type Conversion (implicit vs explicit)
+  5. Arithmetic Operators (+, -, *, /, %, **)
+  6. Assignment Operators (=, +=, -=, *=, /=)
+  7. Comparison Operators (==, ===, !=, !==, >, <, >=, <=)
+  8. Logical Operators (&&, ||, !)
+  9. Ternary Operator (condition ? true : false)
+  10. Nullish Coalescing Operator (??)
+  11. Optional Chaining Operator (?.)
+
+Practice:
+  - Swap two variables
+  - Check if a number is even or odd using ternary
+  - Convert string to number and vice versa
+
+------------------------------------------------------------------------
+DAY 3 - Strings & String Methods
+------------------------------------------------------------------------
+Topics:
+  1. String creation - single quotes, double quotes, backticks
+  2. Template Literals (ES6) - string interpolation
+  3. String Immutability
+  4. String Properties: .length
+  5. Important String Methods:
+       - toUpperCase(), toLowerCase()
+       - trim(), trimStart(), trimEnd()
+       - charAt(), charCodeAt()
+       - indexOf(), lastIndexOf()
+       - includes(), startsWith(), endsWith()
+       - slice(), substring(), substr()
+       - replace(), replaceAll()
+       - split(), join()
+       - repeat(), padStart(), padEnd()
+       - concat()
+  6. Escape Characters (\n, \t, \\, \', \")
+  7. String to Array and Array to String
+
+Practice:
+  - Reverse a string
+  - Count vowels in a string
+  - Check if a string is a palindrome
+  - Capitalize first letter of each word
+
+------------------------------------------------------------------------
+DAY 4 - Numbers, Math & Date
+------------------------------------------------------------------------
+Topics:
+  1. Number Basics - integers, floats, NaN, Infinity
+  2. Number Methods:
+       - toFixed(), toPrecision(), toString()
+       - Number(), parseInt(), parseFloat()
+       - isNaN(), isFinite(), isInteger()
+  3. Math Object:
+       - Math.round(), Math.ceil(), Math.floor()
+       - Math.min(), Math.max()
+       - Math.abs(), Math.sqrt(), Math.pow()
+       - Math.random()
+       - Math.PI
+  4. Date Object:
+       - new Date(), Date.now()
+       - getFullYear(), getMonth(), getDate(), getDay()
+       - getHours(), getMinutes(), getSeconds()
+       - setFullYear(), setMonth(), etc.
+       - toLocaleDateString(), toLocaleTimeString()
+
+Practice:
+  - Generate a random number between 1-100
+  - Calculate days between two dates
+  - Build a simple digital clock output
+
+------------------------------------------------------------------------
+DAY 5 - Control Flow: Conditionals & Loops
+------------------------------------------------------------------------
+Topics:
+  1. if, else if, else statements
+  2. Switch statement (with fall-through, break, default)
+  3. Loops:
+       - for loop
+       - while loop
+       - do...while loop
+       - for...in loop (objects)
+       - for...of loop (arrays, strings, iterables)
+  4. Loop Control:
+       - break statement
+       - continue statement
+       - Labeled statements
+  5. Nested loops
+  6. Infinite loops - what to avoid
+
+Practice:
+  - FizzBuzz problem
+  - Print multiplication table
+  - Find all prime numbers up to 100
+  - Reverse a number using loops
+
+------------------------------------------------------------------------
+DAY 6 - Arrays & Array Methods
+------------------------------------------------------------------------
+Topics:
+  1. What is an Array? Creating arrays
+  2. Accessing and modifying elements
+  3. Array Properties: .length
+  4. Basic Methods:
+       - push(), pop(), shift(), unshift()
+       - splice(), slice()
+       - indexOf(), lastIndexOf(), includes()
+       - reverse(), sort()
+       - concat(), join(), flat(), fill()
+  5. Iteration Methods (Higher Order Functions):
+       - forEach()
+       - map()
+       - filter()
+       - reduce()
+       - find(), findIndex()
+       - some(), every()
+  6. Spread Operator with Arrays ([...arr])
+  7. Array Destructuring
+  8. Multi-dimensional Arrays (2D arrays)
+
+Practice:
+  - Find max/min in an array without Math
+  - Remove duplicates from an array
+  - Flatten a nested array
+  - Group array items by a property
+
+------------------------------------------------------------------------
+DAY 7 - Objects & Object Methods
+------------------------------------------------------------------------
+Topics:
+  1. What is an Object? Key-value pairs
+  2. Creating Objects - Object literal, new Object()
+  3. Accessing properties - dot notation vs bracket notation
+  4. Adding, updating, deleting properties
+  5. Nested Objects
+  6. Object Destructuring
+  7. Spread Operator with Objects ({...obj})
+  8. Object Methods:
+       - Object.keys(), Object.values(), Object.entries()
+       - Object.assign()
+       - Object.freeze(), Object.seal()
+       - hasOwnProperty()
+  9. Computed Property Names
+  10. Shorthand Property & Method Syntax (ES6)
+  11. 'this' keyword in objects
+
+Practice:
+  - Build a Student object with methods
+  - Merge two objects
+  - Clone an object (shallow vs deep)
+  - Loop through all keys and values of an object
+
+------------------------------------------------------------------------
+DAY 8 - Functions (Deep Dive)
+------------------------------------------------------------------------
+Topics:
+  1. Function Declaration vs Function Expression
+  2. Arrow Functions (ES6) - syntax variations
+  3. Parameters vs Arguments
+  4. Default Parameters
+  5. Rest Parameters (...args)
+  6. Return statement
+  7. Callback Functions
+  8. Higher-Order Functions
+  9. Immediately Invoked Function Expressions (IIFE)
+  10. Function Scope vs Block Scope
+  11. Closures - What, Why, and How
+  12. Pure Functions vs Impure Functions
+  13. Recursion - concept and examples
+
+Practice:
+  - Write a function that memoizes results (closure)
+  - Fibonacci using recursion
+  - Flatten nested array using recursion
+  - Build a counter using closures
+
+
+================================================================================
+MODULE 2: INTERMEDIATE JAVASCRIPT (Day 9 - Day 16)
+================================================================================
+
+------------------------------------------------------------------------
+DAY 9 - DOM Manipulation (Browser JavaScript)
+------------------------------------------------------------------------
+Topics:
+  1. What is the DOM (Document Object Model)?
+  2. Selecting Elements:
+       - getElementById(), getElementsByClassName()
+       - getElementsByTagName()
+       - querySelector(), querySelectorAll()
+  3. Modifying Elements:
+       - innerHTML, innerText, textContent
+       - setAttribute(), getAttribute(), removeAttribute()
+       - classList - add(), remove(), toggle(), contains()
+       - style property
+  4. Creating & Removing Elements:
+       - createElement(), appendChild(), prepend()
+       - removeChild(), remove()
+       - insertBefore(), insertAdjacentHTML()
+  5. Traversing the DOM:
+       - parentNode, childNodes, children
+       - firstChild, lastChild, nextSibling, previousSibling
+
+Practice:
+  - Build a dynamic To-Do list (add/remove items)
+  - Change page theme (dark/light toggle)
+  - Build a character counter for a textarea
+
+------------------------------------------------------------------------
+DAY 10 - Events & Event Handling
+------------------------------------------------------------------------
+Topics:
+  1. What are Events?
+  2. Event Listeners - addEventListener(), removeEventListener()
+  3. Common Events:
+       - Mouse: click, dblclick, mouseover, mouseout, mousemove
+       - Keyboard: keydown, keyup, keypress
+       - Form: submit, change, input, focus, blur
+       - Window: load, resize, scroll, DOMContentLoaded
+  4. Event Object - target, type, preventDefault(), stopPropagation()
+  5. Event Bubbling & Event Capturing
+  6. Event Delegation
+  7. Custom Events
+
+Practice:
+  - Build a form with validation using events
+  - Implement a keyboard shortcut handler
+  - Build a drag-and-drop simulation
+
+------------------------------------------------------------------------
+DAY 11 - Asynchronous JavaScript: Callbacks & Promises
+------------------------------------------------------------------------
+Topics:
+  1. Synchronous vs Asynchronous execution
+  2. Call Stack, Event Loop, Callback Queue (How JS works under the hood)
+  3. setTimeout() and setInterval()
+  4. Callback Functions - the old way
+  5. Callback Hell problem
+  6. Promises:
+       - Creating a Promise (new Promise)
+       - .then(), .catch(), .finally()
+       - Promise States: pending, fulfilled, rejected
+  7. Promise Chaining
+  8. Promise.all(), Promise.allSettled(), Promise.race(), Promise.any()
+
+Practice:
+  - Simulate a delayed API call using Promise
+  - Chain 3 async operations with Promise
+  - Handle multiple parallel requests with Promise.all()
+
+------------------------------------------------------------------------
+DAY 12 - Async/Await & Error Handling
+------------------------------------------------------------------------
+Topics:
+  1. async functions
+  2. await keyword
+  3. async/await with Promises
+  4. try...catch...finally blocks
+  5. Throwing custom errors
+  6. Error types: SyntaxError, ReferenceError, TypeError, RangeError
+  7. Error object: message, name, stack
+  8. Handling errors in async functions
+  9. Chaining with async/await
+
+Practice:
+  - Rewrite Promise chain using async/await
+  - Fetch data from a public API (fetch() API)
+  - Handle API errors gracefully
+
+------------------------------------------------------------------------
+DAY 13 - ES6+ Modern JavaScript Features
+------------------------------------------------------------------------
+Topics:
+  1. let & const (recap with deep scope understanding)
+  2. Template Literals (recap)
+  3. Arrow Functions (recap + edge cases with 'this')
+  4. Destructuring (Array & Object) - advanced patterns
+  5. Spread & Rest Operators - advanced usage
+  6. Default & Named Exports / Imports (ES Modules)
+  7. Symbol
+  8. Iterators & Generators (function*)
+  9. WeakMap & WeakSet
+  10. Proxy & Reflect (brief intro)
+  11. Nullish Coalescing & Optional Chaining (recap)
+
+Practice:
+  - Use ES modules to split code into files
+  - Build a generator function for pagination
+  - Use destructuring in function parameters
+
+------------------------------------------------------------------------
+DAY 14 - Object-Oriented Programming (OOP) in JavaScript
+------------------------------------------------------------------------
+Topics:
+  1. What is OOP? Four Pillars: Encapsulation, Inheritance, Polymorphism, Abstraction
+  2. Constructor Functions (old way)
+  3. Prototype & Prototype Chain
+  4. Classes (ES6):
+       - class keyword
+       - constructor()
+       - Instance methods & properties
+       - Static methods & properties
+  5. Inheritance with extends & super()
+  6. Method Overriding (Polymorphism)
+  7. Getters & Setters
+  8. Private fields (#field) - ES2022
+  9. instanceof operator
+  10. Object.create() pattern
+
+Practice:
+  - Build an Animal class hierarchy (Animal > Dog > GuideDog)
+  - Implement a BankAccount class with deposit/withdraw
+  - Create a Shape class with area() - overridden in Circle, Rectangle
+
+------------------------------------------------------------------------
+DAY 15 - Functional Programming Concepts
+------------------------------------------------------------------------
+Topics:
+  1. What is Functional Programming?
+  2. Pure Functions
+  3. Immutability
+  4. First-Class Functions
+  5. Higher-Order Functions (deep dive)
+  6. Function Composition
+  7. Currying
+  8. Partial Application
+  9. map(), filter(), reduce() - advanced patterns
+  10. Avoiding side effects
+
+Practice:
+  - Implement curry() from scratch
+  - Build a function composition pipeline
+  - Rewrite imperative code to functional style
+
+------------------------------------------------------------------------
+DAY 16 - Modules, Closures & Design Patterns
+------------------------------------------------------------------------
+Topics:
+  1. CommonJS Modules (require/module.exports) - Node.js
+  2. ES Modules (import/export)
+  3. Module Pattern using IIFE
+  4. Closures - advanced use cases
+  5. Useful Design Patterns in JS:
+       - Singleton Pattern
+       - Factory Pattern
+       - Observer Pattern
+       - Module Pattern
+       - Revealing Module Pattern
+
+Practice:
+  - Implement a simple Event Emitter (Observer pattern)
+  - Build a Singleton configuration manager
+  - Create a Factory function for user creation
+
+
+================================================================================
+MODULE 3: NODE.JS & NPM FUNDAMENTALS (Day 17 - Day 19)
+================================================================================
+
+------------------------------------------------------------------------
+DAY 17 - Node.js Fundamentals
+------------------------------------------------------------------------
+Topics:
+  1. What is Node.js? How it differs from Browser JS
+  2. Node.js Event Loop deep dive
+  3. Global Objects: __dirname, __filename, process, global
+  4. Built-in Modules:
+       - fs (File System) - readFile, writeFile, appendFile
+       - path - join, resolve, basename, extname
+       - os - platform, cpus, totalmem
+       - events - EventEmitter
+  5. npm & package.json:
+       - npm init
+       - dependencies vs devDependencies
+       - npm install, npm uninstall
+       - npm scripts
+  6. Reading command-line arguments (process.argv)
+
+Practice:
+  - Read and write files using fs module
+  - Build a simple CLI tool
+  - Create custom EventEmitter
+
+------------------------------------------------------------------------
+DAY 18 - Working with JSON & APIs
+------------------------------------------------------------------------
+Topics:
+  1. What is JSON? (JavaScript Object Notation)
+  2. JSON.parse() and JSON.stringify()
+  3. Reading/Writing JSON files in Node.js
+  4. HTTP Module in Node.js (basic server)
+  5. fetch() API in modern Node.js
+  6. Axios library (intro)
+  7. REST API concepts (GET, POST, PUT, DELETE)
+  8. Working with Headers and Status Codes
+
+Practice:
+  - Parse a JSON file and extract data
+  - Make API calls using fetch and axios
+  - Build a basic JSON data reader/writer utility
+
+------------------------------------------------------------------------
+DAY 19 - Debugging & Testing Concepts
+------------------------------------------------------------------------
+Topics:
+  1. console methods: log, error, warn, table, group, time
+  2. Debugging in VS Code (breakpoints, watch, call stack)
+  3. Node.js debugger
+  4. What is Testing? Unit, Integration, E2E
+  5. Introduction to Jest (unit testing framework):
+       - describe(), it()/test()
+       - expect() matchers
+       - beforeEach(), afterEach(), beforeAll(), afterAll()
+       - Mocking functions
+  6. Test-Driven Development (TDD) concept
+
+Practice:
+  - Debug a buggy script using VS Code debugger
+  - Write unit tests for string utility functions
+  - Write unit tests for an array manipulation module
+
+
+================================================================================
+MODULE 4: PLAYWRIGHT AUTOMATION (Day 20 - Day 28)
+================================================================================
+
+------------------------------------------------------------------------
+DAY 20 - Introduction to Playwright
+------------------------------------------------------------------------
+Topics:
+  1. What is Playwright? Why Playwright over Selenium/Cypress?
+  2. Playwright Architecture
+  3. Installation & Project Setup:
+       - npm init playwright@latest
+       - Project structure overview
+       - playwright.config.ts/js
+  4. Supported Browsers: Chromium, Firefox, WebKit
+  5. First Playwright test - basic navigation
+  6. Running tests: npx playwright test
+  7. Playwright Test Runner vs Playwright Library
+  8. Headed vs Headless mode
+
+Practice:
+  - Set up a Playwright project from scratch
+  - Write first test to open a browser and navigate to a URL
+  - Run tests in headed and headless mode
+
+------------------------------------------------------------------------
+DAY 21 - Locators & Selectors
+------------------------------------------------------------------------
+Topics:
+  1. Playwright Locator API (preferred approach)
+  2. Locator strategies:
+       - getByRole()
+       - getByText()
+       - getByLabel()
+       - getByPlaceholder()
+       - getByAltText()
+       - getByTitle()
+       - getByTestId()
+  3. CSS Selectors in Playwright
+  4. XPath Selectors
+  5. Chaining Locators
+  6. Filtering Locators
+  7. Locator vs ElementHandle (difference)
+  8. Best practices for choosing locators
+
+Practice:
+  - Locate elements using multiple strategies
+  - Write tests for a login form
+  - Practice on https://playwright.dev/
+
+------------------------------------------------------------------------
+DAY 22 - Actions & Interactions
+------------------------------------------------------------------------
+Topics:
+  1. Click actions: click(), dblclick(), rightClick()
+  2. Keyboard actions: type(), fill(), press(), pressSequentially()
+  3. Hover and Focus: hover(), focus(), blur()
+  4. Checkboxes & Radio: check(), uncheck(), isChecked()
+  5. Dropdowns: selectOption()
+  6. File Upload: setInputFiles()
+  7. Drag and Drop: dragTo()
+  8. Scroll actions: scrollIntoViewIfNeeded()
+  9. Waiting strategies:
+       - Auto-waiting (built-in)
+       - waitForSelector()
+       - waitForURL()
+       - waitForLoadState()
+       - waitForTimeout() (use sparingly)
+
+Practice:
+  - Automate a complete registration form
+  - Test file upload functionality
+  - Automate dropdown selection scenarios
+
+------------------------------------------------------------------------
+DAY 23 - Assertions & Validations
+------------------------------------------------------------------------
+Topics:
+  1. Playwright's built-in expect() API
+  2. Locator-based assertions:
+       - toBeVisible(), toBeHidden()
+       - toBeEnabled(), toBeDisabled()
+       - toBeChecked()
+       - toHaveText(), toContainText()
+       - toHaveValue()
+       - toHaveAttribute()
+       - toHaveClass()
+       - toHaveCount()
+       - toHaveURL()
+       - toHaveTitle()
+  3. Soft assertions
+  4. Negating assertions (.not)
+  5. Custom error messages in assertions
+
+Practice:
+  - Assert page title and URL
+  - Validate form validation error messages
+  - Assert table row count
+
+------------------------------------------------------------------------
+DAY 24 - Page Object Model (POM)
+------------------------------------------------------------------------
+Topics:
+  1. What is Page Object Model? Why use it?
+  2. Creating Page Classes
+  3. Separating test logic from page interactions
+  4. Reusing page methods across tests
+  5. Constructor injection of page
+  6. Fixtures in Playwright
+  7. Custom Fixture creation
+  8. Base Page class pattern
+
+Practice:
+  - Refactor existing tests using POM
+  - Create LoginPage, HomePage, DashboardPage classes
+  - Build fixture for authenticated state
+
+------------------------------------------------------------------------
+DAY 25 - Handling Advanced Scenarios
+------------------------------------------------------------------------
+Topics:
+  1. Handling Alerts, Dialogs & Popups:
+       - page.on('dialog')
+       - Handling alert, confirm, prompt
+  2. New Tabs & Windows:
+       - context.waitForEvent('page')
+       - Working with multiple pages
+  3. iFrames: frameLocator()
+  4. Shadow DOM elements
+  5. Handling Dynamic Content
+  6. Intercepting Network Requests:
+       - page.route()
+       - page.unroute()
+       - Mocking API responses
+  7. Handling File Downloads
+
+Practice:
+  - Handle browser dialog/alert boxes
+  - Automate multi-window scenarios
+  - Mock an API response and test with fake data
+
+------------------------------------------------------------------------
+DAY 26 - Screenshots, Videos & Tracing
+------------------------------------------------------------------------
+Topics:
+  1. Taking Screenshots:
+       - page.screenshot()
+       - element.screenshot()
+       - Full page screenshots
+  2. Recording Videos
+  3. Playwright Trace Viewer:
+       - Enabling tracing
+       - npx playwright show-trace
+       - Analyzing failures using traces
+  4. Playwright HTML Report
+  5. Allure Report integration (intro)
+  6. Retries & Flaky test handling
+  7. Slow-motion execution
+
+Practice:
+  - Configure screenshot on failure
+  - Enable tracing and analyze a failed test
+  - Generate and view HTML report
+
+------------------------------------------------------------------------
+DAY 27 - API Testing with Playwright
+------------------------------------------------------------------------
+Topics:
+  1. Playwright API Testing capabilities
+  2. APIRequestContext
+  3. Making GET, POST, PUT, DELETE requests
+  4. Asserting API responses (status, body, headers)
+  5. Combining API + UI tests:
+       - Setting up state via API
+       - Creating test data via API calls
+  6. Authentication via API (token-based)
+  7. API mocking in tests
+
+Practice:
+  - Write API tests for a REST endpoint (JSONPlaceholder)
+  - Create a user via API and validate in UI
+  - Mock API call and test frontend behavior
+
+------------------------------------------------------------------------
+DAY 28 - Test Configuration & CI/CD Basics
+------------------------------------------------------------------------
+Topics:
+  1. playwright.config.js deep dive:
+       - projects (multi-browser)
+       - use: baseURL, viewport, headless
+       - timeout, retries, workers
+       - reporter configuration
+  2. Running tests:
+       - Specific files, tests, tags
+       - --grep flag for filtering
+  3. Parallel execution
+  4. Test tagging and grouping
+  5. Environment variables in Playwright (.env)
+  6. GitHub Actions CI/CD pipeline (intro):
+       - Basic workflow YAML for Playwright
+       - Running tests on push/PR
+  7. Docker with Playwright (brief intro)
+
+Practice:
+  - Configure tests to run in Chrome, Firefox, Safari
+  - Set up environment variables for different environments
+  - Create a basic GitHub Actions workflow file
+
+
+================================================================================
+MODULE 5: INTERVIEW PREPARATION (Day 29 - Day 30)
+================================================================================
+
+------------------------------------------------------------------------
+DAY 29 - JavaScript Interview Questions & Answers
+------------------------------------------------------------------------
+Core Concepts to Master:
+  1. Hoisting (var, let, const, function)
+  2. Closures - definition + example
+  3. Scope chain & Lexical Scope
+  4. Event Loop explanation
+  5. call(), apply(), bind() - difference + use
+  6. Prototype chain
+  7. this keyword in different contexts
+  8. Difference: == vs ===
+  9. Promise vs async/await
+  10. var vs let vs const
+  11. map() vs forEach() - when to use which
+  12. Deep clone vs shallow clone
+  13. Currying
+  14. Memoization
+  15. IIFE purpose
+  16. Event bubbling vs capturing
+  17. null vs undefined vs NaN
+  18. typeof vs instanceof
+  19. Generators
+  20. Symbol use case
+
+Coding Challenges:
+  - Flatten nested array
+  - Deep clone an object
+  - Debounce function implementation
+  - Throttle function implementation
+  - Implement Promise.all() from scratch
+  - Implement a simple Event Emitter
+
+------------------------------------------------------------------------
+DAY 30 - Playwright Interview Questions & Final Project
+------------------------------------------------------------------------
+Playwright Interview Topics:
+  1. Why Playwright over Selenium/Cypress?
+  2. What is auto-waiting in Playwright?
+  3. Difference between locator and ElementHandle
+  4. How does POM help in test automation?
+  5. What are fixtures in Playwright?
+  6. How to handle multiple browser tabs?
+  7. Explain network interception in Playwright
+  8. What is Trace Viewer? How do you use it?
+  9. How do you handle dynamic elements?
+  10. What is parallel execution in Playwright?
+  11. How do you run tests in multiple browsers?
+  12. What are soft assertions?
+  13. How do you integrate Playwright with CI/CD?
+  14. What is the use of test.beforeEach()?
+  15. How to retry flaky tests?
+
+FINAL PROJECT - End-to-End Test Suite:
+  Build a complete automation framework for a demo e-commerce site
+  (e.g., https://www.saucedemo.com or https://demo.playwright.dev/)
+  Including:
+    - Page Object Model structure
+    - Login & Logout tests
+    - Product listing & filtering tests
+    - Cart functionality tests
+    - Checkout flow tests
+    - API tests (if available)
+    - Cross-browser execution
+    - Screenshot & video on failure
+    - HTML reports
+    - Environment config (.env)
+
+
+================================================================================
+FOLDER STRUCTURE FOR TRAINING FILES
+================================================================================
+
+JAVASCRIPT/
+│
+├── JS_Playwright_Training_Agenda.txt       ← This file
+│
+├── Day01_Introduction/
+│   └── day01_basics.js
+│
+├── Day02_Variables_DataTypes/
+│   └── day02_variables.js
+│
+├── Day03_Strings/
+│   └── day03_strings.js
+│
+├── Day04_Numbers_Math_Date/
+│   └── day04_numbers.js
+│
+├── Day05_ControlFlow/
+│   └── day05_loops_conditions.js
+│
+├── Day06_Arrays/
+│   └── day06_arrays.js
+│
+├── Day07_Objects/
+│   └── day07_objects.js
+│
+├── Day08_Functions/
+│   └── day08_functions.js
+│
+├── Day09_DOM/
+│   └── day09_dom.js
+│
+├── Day10_Events/
+│   └── day10_events.js
+│
+├── Day11_Promises/
+│   └── day11_promises.js
+│
+├── Day12_AsyncAwait/
+│   └── day12_async_await.js
+│
+├── Day13_ES6Plus/
+│   └── day13_es6_features.js
+│
+├── Day14_OOP/
+│   └── day14_oop.js
+│
+├── Day15_FunctionalProgramming/
+│   └── day15_functional.js
+│
+├── Day16_Modules_Patterns/
+│   └── day16_modules_patterns.js
+│
+├── Day17_NodeJS/
+│   └── day17_nodejs.js
+│
+├── Day18_JSON_APIs/
+│   └── day18_json_apis.js
+│
+├── Day19_Debugging_Testing/
+│   └── day19_debugging_testing.js
+│
+├── Day20_Playwright_Intro/
+│   └── day20_playwright_intro.spec.js
+│
+├── Day21_Locators/
+│   └── day21_locators.spec.js
+│
+├── Day22_Actions/
+│   └── day22_actions.spec.js
+│
+├── Day23_Assertions/
+│   └── day23_assertions.spec.js
+│
+├── Day24_POM/
+│   ├── pages/
+│   │   ├── LoginPage.js
+│   │   └── HomePage.js
+│   └── tests/
+│       └── day24_pom.spec.js
+│
+├── Day25_Advanced_Scenarios/
+│   └── day25_advanced.spec.js
+│
+├── Day26_Screenshots_Tracing/
+│   └── day26_screenshots.spec.js
+│
+├── Day27_API_Testing/
+│   └── day27_api_testing.spec.js
+│
+├── Day28_Config_CI_CD/
+│   └── playwright.config.js
+│
+├── Day29_JS_Interview_Prep/
+│   └── day29_interview_questions.js
+│
+└── Day30_Final_Project/
+    ├── pages/
+    ├── tests/
+    ├── utils/
+    └── playwright.config.js
+
+
+================================================================================
+QUICK REFERENCE - TOOLS & RESOURCES
+================================================================================
+
+Official Documentation:
+  - JavaScript MDN    : https://developer.mozilla.org/en-US/docs/Web/JavaScript
+  - Node.js Docs      : https://nodejs.org/en/docs
+  - Playwright Docs   : https://playwright.dev/docs/intro
+
+Practice Sites:
+  - JS Challenges     : https://javascript30.com
+  - Coding Practice   : https://leetcode.com (Easy problems)
+  - Practice Tests    : https://demo.playwright.dev/
+  - Demo App          : https://www.saucedemo.com
+  - API Practice      : https://jsonplaceholder.typicode.com
+  - Forms Practice    : https://demoqa.com
+
+VS Code Extensions to Install:
+  - ESLint
+  - Prettier - Code formatter
+  - Playwright Test for VSCode (ms-playwright.playwright)
+  - JavaScript (ES6) code snippets
+  - Path Intellisense
+
+Node.js / npm Commands Quick Reference:
+  node filename.js             ← Run a JS file
+  node -e "code here"          ← Run inline JS
+  npm init -y                  ← Create package.json
+  npm install <package>        ← Install a package
+  npm install -D <package>     ← Install as devDependency
+  npx playwright test          ← Run all Playwright tests
+  npx playwright test --headed ← Run in headed mode
+  npx playwright show-report   ← Open HTML report
+
+
+================================================================================
+END OF AGENDA
+================================================================================

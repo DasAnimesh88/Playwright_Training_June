@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Day 9 - To-Do App (DOM Practice)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', sans-serif; background: #f0f2f5; padding: 20px; }
+    .container { max-width: 520px; margin: 40px auto; background: white;
+                 border-radius: 12px; padding: 28px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+    h1 { color: #1a1a2e; margin-bottom: 6px; font-size: 1.5rem; }
+    .subtitle { color: #888; font-size: 13px; margin-bottom: 20px; }
+    .input-group { display: flex; gap: 10px; margin-bottom: 16px; }
+    input[type="text"] { flex: 1; padding: 10px 14px; border: 2px solid #e0e0e0;
+            border-radius: 8px; font-size: 14px; outline: none; }
+    input[type="text"]:focus { border-color: #4361ee; }
+    input[type="text"].error { border-color: #f44336; animation: shake 0.3s; }
+    @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-5px)} 75%{transform:translateX(5px)} }
+    .btn { padding: 10px 18px; background: #4361ee; color: white; border: none;
+             border-radius: 8px; cursor: pointer; font-size: 14px; font-weight: 600;
+             transition: background 0.2s, transform 0.1s; }
+    .btn:hover { background: #3451d1; }
+    .btn:active { transform: scale(0.97); }
+    #stats { font-size: 13px; color: #888; margin-bottom: 12px; display: flex; justify-content: space-between; }
+    .filters { display: flex; gap: 8px; margin-bottom: 16px; }
+    .filter-btn { background: #f0f2f5; color: #555; font-weight: 500; font-size: 13px;
+                  padding: 6px 14px; border: none; border-radius: 20px; cursor: pointer; }
+    .filter-btn.active { background: #4361ee; color: white; }
+    #todo-list { list-style: none; }
+    .todo-item { display: flex; align-items: center; gap: 12px; padding: 12px 14px;
+                 border-radius: 8px; margin-bottom: 8px; background: #f8f9fa;
+                 transition: all 0.2s; animation: slideIn 0.2s ease; }
+    @keyframes slideIn { from { opacity:0; transform:translateY(-8px); } to { opacity:1; transform:translateY(0); } }
+    .todo-item:hover { background: #eef0ff; }
+    .todo-item.done { opacity: 0.55; }
+    .todo-item.done .todo-text { text-decoration: line-through; color: #aaa; }
+    .todo-checkbox { width: 18px; height: 18px; cursor: pointer; accent-color: #4361ee; flex-shrink: 0; }
+    .todo-text { flex: 1; font-size: 14px; color: #333; cursor: pointer; word-break: break-word; }
+    .btn-delete { background: #ff4757; padding: 5px 10px; font-size: 12px; border-radius: 6px; }
+    .btn-delete:hover { background: #ff2740; }
+    .empty-state { text-align: center; padding: 30px; color: #bbb; }
+    .empty-state .icon { font-size: 3rem; margin-bottom: 10px; }
+    .empty-state p { font-size: 14px; }
+    .progress-wrap { background: #f0f2f5; border-radius: 4px; height: 6px; margin-bottom: 16px; overflow: hidden; }
+    .progress-bar { height: 100%; background: #4361ee; border-radius: 4px; transition: width 0.3s; }
+    .bulk-actions { display: flex; gap: 8px; margin-top: 16px; border-top: 1px solid #f0f2f5; padding-top: 16px; }
+    .btn-sm { font-size: 12px; padding: 6px 12px; }
+    .btn-danger { background: #ff4757; }
+    .btn-danger:hover { background: #ff2740; }
+    .btn-secondary { background: #6c757d; }
+    .btn-secondary:hover { background: #5a6268; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>📝 To-Do List</h1>
+    <p class="subtitle">DOM Manipulation Practice — Day 9</p>
+
+    <div class="input-group">
+      <input type="text" id="todo-input" placeholder="What needs to be done?" maxlength="120">
+      <button class="btn" id="add-btn">+ Add</button>
+    </div>
+
+    <div class="progress-wrap"><div class="progress-bar" id="progress-bar"></div></div>
+
+    <div id="stats">
+      <span id="total-count">0 tasks</span>
+      <span id="done-count">0 completed</span>
+    </div>
+
+    <div class="filters">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="active">Active</button>
+      <button class="filter-btn" data-filter="done">Done</button>
+    </div>
+
+    <ul id="todo-list"></ul>
+
+    <div class="bulk-actions">
+      <button class="btn btn-sm btn-secondary" id="check-all-btn">Check All</button>
+      <button class="btn btn-sm btn-danger" id="clear-done-btn">Clear Done</button>
+      <button class="btn btn-sm btn-danger" id="clear-all-btn">Clear All</button>
+    </div>
+  </div>
+
+  <script>
+    // ═══════════════════════════════════════════════════════════
+    // STATE
+    // ═══════════════════════════════════════════════════════════
+    let todos = JSON.parse(localStorage.getItem('day9-todos') || '[]');
+    let currentFilter = 'all';
+
+    // ═══════════════════════════════════════════════════════════
+    // DOM REFERENCES — selected once for performance
+    // ═══════════════════════════════════════════════════════════
+    const input        = document.getElementById('todo-input');
+    const addBtn       = document.getElementById('add-btn');
+    const todoList     = document.getElementById('todo-list');
+    const totalCount   = document.getElementById('total-count');
+    const doneCount    = document.getElementById('done-count');
+    const progressBar  = document.getElementById('progress-bar');
+    const filterBtns   = document.querySelectorAll('.filter-btn');   // NodeList
+    const checkAllBtn  = document.getElementById('check-all-btn');
+    const clearDoneBtn = document.getElementById('clear-done-btn');
+    const clearAllBtn  = document.getElementById('clear-all-btn');
+
+    // ═══════════════════════════════════════════════════════════
+    // HELPERS
+    // ═══════════════════════════════════════════════════════════
+    function saveTodos() {
+      localStorage.setItem('day9-todos', JSON.stringify(todos));
+    }
+
+    function getFiltered() {
+      if (currentFilter === 'active') return todos.filter(t => !t.done);
+      if (currentFilter === 'done')   return todos.filter(t =>  t.done);
+      return todos;
+    }
+
+    // ═══════════════════════════════════════════════════════════
+    // ACTIONS
+    // ═══════════════════════════════════════════════════════════
+    function addTodo() {
+      const text = input.value.trim();
+      if (!text) {
+        // DOM: classList.add for error state
+        input.classList.add('error');
+        setTimeout(() => input.classList.remove('error'), 500);
+        input.focus();
+        return;
+      }
+      todos.unshift({ id: Date.now(), text, done: false });
+      input.value = '';
+      saveTodos();
+      render();
+    }
+
+    function toggleTodo(id) {
+      todos = todos.map(t => t.id === id ? { ...t, done: !t.done } : t);
+      saveTodos();
+      render();
+    }
+
+    function deleteTodo(id) {
+      todos = todos.filter(t => t.id !== id);
+      saveTodos();
+      render();
+    }
+
+    function checkAll() {
+      const allDone = todos.every(t => t.done);
+      todos = todos.map(t => ({ ...t, done: !allDone }));
+      saveTodos();
+      render();
+    }
+
+    function clearDone() {
+      todos = todos.filter(t => !t.done);
+      saveTodos();
+      render();
+    }
+
+    function clearAll() {
+      if (todos.length === 0) return;
+      if (confirm('Delete all tasks?')) {
+        todos = [];
+        saveTodos();
+        render();
+      }
+    }
+
+    // ═══════════════════════════════════════════════════════════
+    // RENDER — DOM manipulation happens here
+    // ═══════════════════════════════════════════════════════════
+    function render() {
+      const filtered = getFiltered();
+      const totalNum = todos.length;
+      const doneNum  = todos.filter(t => t.done).length;
+      const pct      = totalNum > 0 ? (doneNum / totalNum * 100) : 0;
+
+      // Update stats — textContent (safe, no XSS)
+      totalCount.textContent = `${totalNum} task${totalNum !== 1 ? 's' : ''}`;
+      doneCount.textContent  = `${doneNum} completed`;
+
+      // Update progress bar — style property
+      progressBar.style.width = pct + '%';
+      progressBar.style.background = pct === 100 ? '#2ed573' : pct > 50 ? '#4361ee' : '#4361ee';
+
+      // Clear list
+      todoList.innerHTML = '';
+
+      if (filtered.length === 0) {
+        // Create empty state with createElement
+        const li = document.createElement('li');
+        li.className = 'empty-state';
+        const icon = document.createElement('div');
+        icon.className = 'icon';
+        icon.textContent = currentFilter === 'done' ? '🎯' : '✅';
+        const msg = document.createElement('p');
+        msg.textContent = currentFilter === 'all'
+          ? 'No tasks yet. Add one above!'
+          : `No ${currentFilter} tasks.`;
+        li.appendChild(icon);
+        li.appendChild(msg);
+        todoList.appendChild(li);
+        return;
+      }
+
+      // Use DocumentFragment for performance (one reflow for all items)
+      const fragment = document.createDocumentFragment();
+
+      filtered.forEach(todo => {
+        const li = document.createElement('li');
+        li.className = 'todo-item' + (todo.done ? ' done' : '');
+        li.dataset.id = todo.id;             // dataset — data-id attribute
+
+        // Checkbox
+        const cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.className = 'todo-checkbox';
+        cb.checked = todo.done;
+        cb.setAttribute('aria-label', `Mark "${todo.text}" as done`); // setAttribute
+        cb.addEventListener('click', () => toggleTodo(todo.id));
+
+        // Text
+        const span = document.createElement('span');
+        span.className = 'todo-text';
+        span.textContent = todo.text;        // textContent — XSS safe!
+        span.addEventListener('click', () => toggleTodo(todo.id));
+
+        // Delete button
+        const delBtn = document.createElement('button');
+        delBtn.className = 'btn btn-delete';
+        delBtn.textContent = '✕';
+        delBtn.setAttribute('aria-label', `Delete "${todo.text}"`);
+        delBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          deleteTodo(todo.id);
+        });
+
+        li.appendChild(cb);
+        li.appendChild(span);
+        li.appendChild(delBtn);
+        fragment.appendChild(li);
+      });
+
+      todoList.appendChild(fragment);       // ONE DOM reflow for all items
+    }
+
+    // ═══════════════════════════════════════════════════════════
+    // EVENT LISTENERS
+    // ═══════════════════════════════════════════════════════════
+    addBtn.addEventListener('click', addTodo);
+    input.addEventListener('keydown', e => { if (e.key === 'Enter') addTodo(); });
+    checkAllBtn.addEventListener('click', checkAll);
+    clearDoneBtn.addEventListener('click', clearDone);
+    clearAllBtn.addEventListener('click', clearAll);
+
+    // Event delegation on filter buttons container
+    document.querySelector('.filters').addEventListener('click', e => {
+      const btn = e.target.closest('.filter-btn');   // closest() — DOM traversal!
+      if (!btn) return;
+      currentFilter = btn.dataset.filter;            // dataset access
+      // Update active class on all filter buttons
+      filterBtns.forEach(b => b.classList.remove('active'));  // classList
+      btn.classList.add('active');
+      render();
+    });
+
+    // ═══════════════════════════════════════════════════════════
+    // INIT
+    // ═══════════════════════════════════════════════════════════
+    if (todos.length === 0) {
+      // Add sample tasks if fresh start
+      todos = [
+        { id: 1, text: 'Learn DOM Manipulation', done: true },
+        { id: 2, text: 'Build To-Do App', done: false },
+        { id: 3, text: 'Practice querySelector', done: false },
+        { id: 4, text: 'Complete Day 9 exercises', done: false }
+      ];
+      saveTodos();
+    }
+    render();
+    input.focus();
+  </script>
+</body>
+</html>
